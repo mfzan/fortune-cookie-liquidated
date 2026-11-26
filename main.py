@@ -14,16 +14,21 @@ FORTUNE = (
     "and this cookie guarantees you will be liquidated again by Tuesday."
 )
 
+MAX_WORDS = 20
+
 
 def main() -> int:
     words = FORTUNE.split()
-    if len(words) > 20:
-        raise SystemExit(f"fortune is {len(words)} words, over the 20-word limit")
+    if len(words) > MAX_WORDS:
+        raise SystemExit(
+            f"fortune is {len(words)} words, over the {MAX_WORDS}-word limit"
+        )
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8") as handle:
         handle.write(FORTUNE + "\n")
     os.chmod(path, 0o644)
+    print(f"wrote {len(words)}-word fortune to {path}")
     return 0
 
 
